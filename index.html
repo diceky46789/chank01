@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Chunk Flashcards</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+</head>
+<body>
+<header>
+  <h1>Chunk Flashcards</h1>
+  <p>英文チャンク・日本語訳・分類・解説・音声で学ぶ</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-tab="practice">練習</button>
+  <button class="tab" data-tab="chunks">分類</button>
+  <button class="tab" data-tab="sets">CSV</button>
+  <button class="tab" data-tab="help">使い方</button>
+</nav>
+
+<main>
+  <section id="practice" class="panel active">
+    <div class="controls grid">
+      <label>練習対象
+        <select id="practiceScope">
+          <option value="chunk">チャンク</option>
+          <option value="sentence">英文全体</option>
+          <option value="vocab">単語・熟語</option>
+        </select>
+      </label>
+      <label>方向
+        <select id="direction">
+          <option value="en-ja">英語 → 日本語</option>
+          <option value="ja-en">日本語 → 英語</option>
+        </select>
+      </label>
+      <label>分類
+        <select id="typeFilter"><option value="all">すべて</option></select>
+      </label>
+      <label>カテゴリ
+        <select id="categoryFilter"><option value="all">すべて</option></select>
+      </label>
+      <label>順番
+        <select id="orderMode">
+          <option value="sequential">順番</option>
+          <option value="random">ランダム</option>
+          <option value="weak">苦手のみ</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="autoSpeak"> 表示時に音声</label>
+    </div>
+
+    <div class="cardWrap">
+      <div id="card" class="card" tabindex="0">
+        <div class="meta" id="cardMeta">CSVを読み込むか、サンプルで開始してください</div>
+        <div class="front" id="frontText">Start</div>
+        <div class="answer hidden" id="answerBox">
+          <div class="back" id="backText"></div>
+          <div class="note" id="noteText"></div>
+          <div class="sentence" id="sentenceText"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button id="prevBtn">前へ</button>
+      <button id="showBtn" class="primary">答え</button>
+      <button id="nextBtn">次へ</button>
+    </div>
+    <div class="buttons smallBtns">
+      <button id="speakFrontBtn">表を音声</button>
+      <button id="speakBackBtn">答えを音声</button>
+      <button id="againBtn">苦手</button>
+      <button id="goodBtn">覚えた</button>
+    </div>
+    <div class="progress" id="progressText"></div>
+  </section>
+
+  <section id="chunks" class="panel">
+    <div class="controls">
+      <input id="searchInput" placeholder="英語・日本語・解説を検索">
+      <button id="clearSearch">クリア</button>
+    </div>
+    <div id="typeSummary" class="typeSummary"></div>
+    <div id="chunkList" class="list"></div>
+  </section>
+
+  <section id="sets" class="panel">
+    <div class="box">
+      <h2>CSV読み込み</h2>
+      <input type="file" id="csvFile" accept=".csv,text/csv">
+      <button id="loadSample">サンプルを読み込む</button>
+      <button id="downloadTemplate">テンプレートCSV</button>
+      <button id="downloadSample">サンプルCSV</button>
+    </div>
+    <div class="box">
+      <h2>保存済みCSVセット</h2>
+      <div id="setList"></div>
+      <button id="clearAll" class="danger">保存データを全削除</button>
+    </div>
+  </section>
+
+  <section id="help" class="panel">
+    <div class="box help">
+      <h2>CSV形式</h2>
+      <p>1行が1つの英文です。chunk1_en, chunk1_ja, chunk1_type, chunk1_note のように最大30チャンクまで使えます。</p>
+      <p>vocab_en, vocab_ja, vocab_note には、単語や熟語の解説を「term|意味|解説; term2|意味|解説」の形で入れられます。</p>
+      <p>音声はiPhone/ブラウザの読み上げ機能を使います。audio_urlを入れた場合は、その音声ファイルも再生できます。</p>
+    </div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
